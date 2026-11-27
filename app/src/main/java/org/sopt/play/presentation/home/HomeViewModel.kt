@@ -1,11 +1,11 @@
 package org.sopt.play.presentation.home
 
-import androidx.compose.runtime.mutableStateOf
 import androidx.lifecycle.ViewModel
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.flow.update
 import org.sopt.play.presentation.home.component.HomeCategoryType
+import org.sopt.play.presentation.home.component.HomeMenuType
 
 class HomeViewModel : ViewModel() {
     private val _state = MutableStateFlow(HomeUiState())
@@ -22,7 +22,7 @@ class HomeViewModel : ViewModel() {
         }
     }
 
-    fun onMenuClick(menu: String) {
+    fun onMenuClick(menu: HomeMenuType) {
         _state.update {
             it.copy(selectedMenu = menu)
         }

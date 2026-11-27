@@ -1,8 +1,6 @@
 package org.sopt.play.presentation.home.component
 
 
-import android.R
-import android.R.attr.text
 import androidx.compose.foundation.horizontalScroll
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
