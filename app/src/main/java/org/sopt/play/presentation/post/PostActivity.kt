@@ -21,7 +21,7 @@ class PostActivity : ComponentActivity() {
                 val state by postViewModel.state.collectAsStateWithLifecycle()
                 PostScreen(
                     state = state,
-                    onSearchTextChange = postViewModel::onSerchTextChange
+                    onSearchTextChange = postViewModel::onSearchTextChange
                 )
             }
         }

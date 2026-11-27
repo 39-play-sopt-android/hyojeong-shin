@@ -24,11 +24,11 @@ class PostViewModel : ViewModel() {
                 )
             }
         }
+    }
 
-        fun onSerchTextChange(text: String) {
-            _state.update {
-                it.copy(searchText = text)
-            }
+    fun onSearchTextChange(text: String) {
+        _state.update {
+            it.copy(searchText = text)
         }
     }
 }
