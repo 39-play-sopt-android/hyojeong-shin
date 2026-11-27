@@ -2,33 +2,35 @@ package org.sopt.play.presentation.home
 
 import androidx.compose.runtime.mutableStateOf
 import androidx.lifecycle.ViewModel
+import kotlinx.coroutines.flow.MutableStateFlow
+import kotlinx.coroutines.flow.asStateFlow
+import kotlinx.coroutines.flow.update
+import org.sopt.play.presentation.home.component.HomeCategoryType
 
 class HomeViewModel : ViewModel() {
-    var selectedMenu by mutableStateOf("홈")
-        private set
-
-    var selectedChip by mutableStateOf("전체")
-        private set
-
-    var likedProducts by mutableStateOf(setOf<Int>())
-        private set
-
+    private val _state = MutableStateFlow(HomeUiState())
+    val state = _state.asStateFlow()
     fun onLikeClick(index: Int) {
-        likedProducts = if (index in likedProducts) {
-            likedProducts - index
-        } else {
-            likedProducts + index
+        _state.update {
+            it.copy(
+                likedProducts = if (index in it.likedProducts) {
+                    it.likedProducts - index
+                } else {
+                    it.likedProducts + index
+                }
+            )
         }
     }
 
-
     fun onMenuClick(menu: String) {
-        selectedMenu=menu
+        _state.update {
+            it.copy(selectedMenu = menu)
+        }
     }
 
-    fun onChipClick(chip: String) {
-        selectedChip = chip
+    fun onChipClick(chip: HomeCategoryType) {
+        _state.update {
+            it.copy(selectedChip = chip)
+        }
     }
-
-
 }
