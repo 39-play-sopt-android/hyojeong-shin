@@ -1,4 +1,4 @@
-package org.sopt.play
+package org.sopt.play.presentation
 
 import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.horizontalScroll
@@ -28,24 +28,26 @@ fun ChipButton(
     onChipClick:(String)-> Unit
 ) {
     Button(
-        onClick = {onChipClick(chip)},
+        onClick = { onChipClick(chip) },
         shape = RoundedCornerShape(6.dp),
         colors = ButtonDefaults.buttonColors(
             containerColor = if (isSelected) SoptColor.Gray5
-                else SoptColor.White
+            else SoptColor.White
         ),
         border = BorderStroke(
-                width=1.dp,
-                color = if (isSelected) SoptColor.Gray5
-                    else SoptColor.Gray2
-                ),
-        modifier = Modifier,
-        contentPadding= PaddingValues(horizontal = 12.dp, vertical = 8.dp)
+            width = 1.dp,
+            color = if (isSelected) SoptColor.Gray5
+            else SoptColor.Gray2
+        ),
+        modifier = Modifier.Companion,
+        contentPadding = PaddingValues(horizontal = 12.dp, vertical = 8.dp)
     ) {
-        Text(text = chip,
+        Text(
+            text = chip,
             color = if (isSelected) SoptColor.White else SoptColor.Gray5,
             style = SoptTypography.m14,
-            maxLines = 1)
+            maxLines = 1
+        )
     }
 }
 

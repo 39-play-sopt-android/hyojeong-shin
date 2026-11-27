@@ -1,4 +1,4 @@
-package org.sopt.play
+package org.sopt.play.presentation.home.component
 
 
 import androidx.compose.foundation.horizontalScroll
