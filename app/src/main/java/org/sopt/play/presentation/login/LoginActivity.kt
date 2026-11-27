@@ -65,7 +65,7 @@ class LoginActivity : ComponentActivity() {
                         state = state,
                         onEmailChange = { loginViewModel.onEmailChange(it) },
                         onPasswordChange = { loginViewModel.onPasswordChange(it) },
-                        onLoginClick = { email, password ->
+                        onLoginClick = {
                             if (loginViewModel.canLogin()) {
                                 val intent = Intent(
                                     this@LoginActivity,
@@ -91,178 +91,16 @@ class LoginActivity : ComponentActivity() {
     }
 }
 
-@Composable
-fun LoginScreen(
-    state: LoginUiState,
-    onEmailChange: (String) -> Unit,
-    onPasswordChange: (String) -> Unit,
-    modifier: Modifier = Modifier,
-    onLoginClick: (String, String) -> Unit,
-    onRegisterClick: () -> Unit
-) {
-
-    val context = LocalContext.current
-
-
-    Column(
-        modifier = modifier
-            .fillMaxSize()
-            .padding(horizontal = 16.dp)
-            .padding(top = 60.dp),
-        verticalArrangement = Arrangement.Top,
-        horizontalAlignment = Alignment.Start
-    ) {
-        Text(
-            text = "이메일로 로그인하기",
-            color = SoptColor.Black,
-            style = SoptTypography.b28
-        )
-
-        Spacer(modifier = Modifier.height(40.dp))
-
-        Text(
-            "이메일주소",
-            color = SoptColor.Gray6,
-            style = SoptTypography.sb16
-        )
-
-        Spacer(modifier = Modifier.height(6.dp))
-
-        OutlinedTextField(
-            modifier = Modifier
-                .fillMaxWidth(),
-            value = state.email,
-            onValueChange = onEmailChange,
-            textStyle = SoptTypography.m18,
-            placeholder = {
-                Text(
-                    "abc@email.com",
-                    style = SoptTypography.m18,
-                    color = SoptColor.Gray2
-                )
-            },
-            colors = OutlinedTextFieldDefaults.colors(
-                focusedBorderColor =
-                    if (state.email.isNotEmpty() && state.emailError) SoptColor.Red
-                    else SoptColor.Gray5,
-                unfocusedBorderColor = SoptColor.Gray2
-            ),
-
-            )
-
-        if (state.email.isNotEmpty() && state.emailError) {
-            Text(
-                text = "올바른 이메일을 입력해주세요.",
-                style = SoptTypography.m18,
-                color = SoptColor.Red
-            )
-        }
-
-        Spacer(modifier = Modifier.height(32.dp))
-
-        Text(
-            "비밀번호",
-            color = SoptColor.Gray6,
-            style = SoptTypography.sb16
-        )
-        Spacer(modifier = Modifier.height(6.dp))
-
-        OutlinedTextField(
-            modifier = Modifier
-                .fillMaxWidth(),
-            value = state.password,
-            onValueChange = onPasswordChange,
-            textStyle = SoptTypography.m18,
-            placeholder = {
-                Text(
-                    text = "6자 이상의 비밀번호",
-                    style = SoptTypography.m18,
-                    color = SoptColor.Gray2
-                )
-            },
-            colors = OutlinedTextFieldDefaults.colors(
-                focusedBorderColor =
-                    if (state.password.isNotEmpty() && state.passwordError) SoptColor.Red
-                    else SoptColor.Gray5,
-                unfocusedBorderColor = SoptColor.Gray2,
-            ),
-            visualTransformation = PasswordVisualTransformation()
-
-        )
-        Spacer(modifier = Modifier.height(6.dp))
-
-        if (state.password.isNotEmpty() && state.passwordError) {
-            Text(
-                text = "비밀번호는 6자 이상 입력해주세요.",
-                color = SoptColor.Red
-            )
-        }
-
-        Spacer(modifier = Modifier.height(40.dp))
-
-        //로그인버튼
-        Button(
-            onClick = {
-                onLoginClick(state.email, state.password)
-            },
-            enabled = !state.emailError && !state.passwordError,
-            colors = ButtonDefaults.buttonColors(
-                containerColor = SoptColor.Black,
-                contentColor = SoptColor.Gray1,
-
-                disabledContainerColor = SoptColor.Gray1,
-                disabledContentColor = SoptColor.Gray3
-            ),
-            modifier = Modifier
-                .fillMaxWidth()
-                .padding(16.dp)
-                .align(Alignment.CenterHorizontally)
-        ) {
-            Text(
-                "로그인",
-                style = SoptTypography.sb14,
-                color = SoptColor.Gray3
-            )
-        }
-        Spacer(modifier = Modifier.height(20.dp))
-
-        Row(
-            modifier = Modifier
-                .requiredHeightIn()
-                .padding(16.dp)
-                .align(Alignment.CenterHorizontally),
-            verticalAlignment = Alignment.CenterVertically
-        ) {
-            Text(
-                "아직 계정이 없으신가요?",
-                color = SoptColor.Gray3,
-                style = SoptTypography.m14
-            )
-
-            TextButton(
-                onClick = onRegisterClick
-            ) {
-                Text(
-                    "회원가입하기",
-                    color = SoptColor.Black,
-                    style = SoptTypography.m14
-                )
-            }
-        }
-    }
-
-
-}
 
 @Preview(showBackground = true)
 @Composable
-fun LoginScreenPreview() {
+private fun LoginScreenPreview() {
     PlaySoptTheme() {
         LoginScreen(
             state = LoginUiState(),
             onEmailChange = {},
             onPasswordChange = {},
-            onLoginClick = { email, password -> },
+            onLoginClick = {},
             onRegisterClick = {}
         )
     }
