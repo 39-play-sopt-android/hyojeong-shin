@@ -1,6 +1,8 @@
 package org.sopt.play.presentation.home.component
 
 
+import android.R
+import android.R.attr.text
 import androidx.compose.foundation.horizontalScroll
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
@@ -15,40 +17,51 @@ import org.sopt.play.ui.theme.SoptColor
 import org.sopt.play.ui.theme.SoptTypography
 @Composable
 fun TabMenuButton(
-    menu: String,
+    text: String,
     isSelected: Boolean,
-    onMenuClick:(String)-> Unit
+    onMenuClick:()-> Unit
 ) {
     TextButton(
-        onClick = {onMenuClick(menu)},
+        onClick = {onMenuClick},
         contentPadding = PaddingValues(
             horizontal = 16.dp, vertical = 8.dp),
 
     )
     {
-        Text(text=menu,
+        Text(
+            text= text,
             color= if (isSelected) SoptColor.Black
             else SoptColor.Gray3,
             style= SoptTypography.m18)
     }
 }
 
+enum class HomeMenuType(val text: String) {
+    DOUBLE_REWARD("2배적립"),
+    HOME("홈"),
+    SELECTED("셀렉티드"),
+    BRAND("브랜드"),
+    BEAUTY("뷰티"),
+    LIFE("라이프"),
+    RANKING("랭킹"),
+}
+
 @Composable
 fun MainTabMenu(
-    selectedMenu: String,
-    onMenuClick: (String) -> Unit) {
+    selectedMenu: HomeMenuType,
+    onMenuClick: (HomeMenuType) -> Unit) {
     Row(
         modifier = Modifier
             .fillMaxWidth()
             .horizontalScroll(rememberScrollState())
 
     ) {
-        TabMenuButton("2배적립", isSelected = selectedMenu == "2배적립", onMenuClick = onMenuClick)
-        TabMenuButton("홈", isSelected = selectedMenu == "홈", onMenuClick = onMenuClick)
-        TabMenuButton("셀렉티드", isSelected = selectedMenu == "셀렉티드", onMenuClick = onMenuClick)
-        TabMenuButton("브랜드", isSelected = selectedMenu == "브랜드", onMenuClick = onMenuClick)
-        TabMenuButton("뷰티", isSelected = selectedMenu == "뷰티", onMenuClick = onMenuClick)
-        TabMenuButton("라이프", isSelected = selectedMenu == "라이프", onMenuClick = onMenuClick)
-        TabMenuButton("랭킹", isSelected = selectedMenu == "랭킹", onMenuClick = onMenuClick)
+        HomeMenuType.entries.forEach { menu ->
+            TabMenuButton(
+                text = menu.text,
+                isSelected = selectedMenu == menu,
+                onMenuClick = {onMenuClick(menu)},
+            )
+        }
     }
 }

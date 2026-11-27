@@ -22,15 +22,14 @@ import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import org.sopt.play.R
-import org.sopt.play.presentation.HomeCategory
 import org.sopt.play.presentation.home.products
 import org.sopt.play.ui.theme.SoptColor
 import org.sopt.play.ui.theme.SoptTypography
 
 @Composable
 fun HomeProductGrid(
-    selectedChip: String,
-    onChipClick: (String) -> Unit,
+    selectedChip: HomeCategoryType,
+    onChipClick: (HomeCategoryType) -> Unit,
     likedProducts: Set<Int>,
     onLikeClick: (Int) -> Unit
 ) {
@@ -46,7 +45,7 @@ fun HomeProductGrid(
         }
 
         item (span = { GridItemSpan(maxLineSpan)}) {
-            HomeCategory(
+            HomeCategoryRow(
                 selectedChip = selectedChip,
                 onChipClick = onChipClick
             )
