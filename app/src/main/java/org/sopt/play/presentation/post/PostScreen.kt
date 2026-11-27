@@ -11,6 +11,9 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.unit.dp
 import androidx.compose.foundation.lazy.items
+import androidx.compose.ui.tooling.preview.Preview
+import org.sopt.play.ui.theme.PlaySoptTheme
+import org.sopt.play.ui.theme.SoptColor
 
 @Composable
 fun PostScreen(
@@ -20,6 +23,7 @@ fun PostScreen(
 ) {
     Scaffold(
         modifier = modifier.fillMaxSize(),
+        containerColor = SoptColor.White,
     ) { innerPadding ->
         Column(
             modifier = Modifier
@@ -45,5 +49,16 @@ fun PostScreen(
             }
 
         }
+    }
+}
+
+@Preview
+@Composable
+private fun PostScreenPreview() {
+    PlaySoptTheme() {
+        PostScreen(
+            state = PostUiState(),
+            onSearchTextChange = {}
+        )
     }
 }
