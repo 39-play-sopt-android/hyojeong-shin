@@ -35,6 +35,11 @@
             android:label="@string/title_activity_main2"
             android:theme="@style/Theme.PlaySopt"
             android:windowSoftInputMode="adjustResize" />
+        <activity
+            android:name=".presentation.post.PostActivity"
+            android:exported="false"
+            android:theme="@style/Theme.PlaySopt"
+            android:windowSoftInputMode="adjustResize" />
     </application>
 
 </manifest>
