@@ -35,10 +35,6 @@ fun LoginScreen(
     onLoginClick: () -> Unit,
     onRegisterClick: () -> Unit
 ) {
-
-    val context = LocalContext.current
-
-
     Column(
         modifier = modifier
             .fillMaxSize()
