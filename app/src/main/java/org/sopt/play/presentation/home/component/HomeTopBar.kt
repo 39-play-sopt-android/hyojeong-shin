@@ -1,6 +1,7 @@
 package org.sopt.play.presentation.home.component
 
 import androidx.compose.foundation.Image
+import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxWidth
@@ -18,9 +19,12 @@ import org.sopt.play.ui.theme.SoptColor
 import org.sopt.play.ui.theme.SoptTypography
 
 @Composable
-fun HomeTopBar() {
+fun HomeTopBar(
+    onSearchClick: () -> Unit,
+    modifier: Modifier = Modifier,
+) {
     Row(
-        modifier = Modifier
+        modifier = modifier
             .fillMaxWidth()
             .height(48.dp)
             .padding(start = 16.dp, end = 6.dp),
@@ -36,6 +40,7 @@ fun HomeTopBar() {
             painter = painterResource(R.drawable.ic_search),
             contentDescription = null,
             modifier = Modifier.size(24.dp)
+                .clickable{onSearchClick()}
         )
 
     }

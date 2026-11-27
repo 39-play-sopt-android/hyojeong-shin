@@ -21,13 +21,14 @@ fun HomeScreen(
     onMenuClick: (HomeMenuType) -> Unit,
     onChipClick: (HomeCategoryType) -> Unit,
     onLikeClick: (Int) -> Unit,
+    onSearchClick: () -> Unit,
     modifier: Modifier= Modifier
 ) {
     Scaffold(
         modifier = modifier.fillMaxSize(),
         topBar = {
             Column(modifier = Modifier.statusBarsPadding()) {
-                HomeTopBar()
+                HomeTopBar(onSearchClick)
                 MainTabMenu(
                     selectedMenu = state.selectedMenu,
                     onMenuClick = onMenuClick
@@ -62,7 +63,8 @@ private fun HomeScreenPreview() {
             state = HomeUiState(),
             onMenuClick = {},
             onChipClick = {},
-            onLikeClick = {}
+            onLikeClick = {},
+            onSearchClick = {},
             )
     }
 }
