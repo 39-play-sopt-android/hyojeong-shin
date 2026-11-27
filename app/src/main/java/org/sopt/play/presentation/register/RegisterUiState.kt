@@ -10,12 +10,12 @@ data class RegisterUiState(
     val confirmPassword: String = "",
 ) {
     val emailError: Boolean
-        get() = !Patterns.EMAIL_ADDRESS.matcher(email).matches()
+        get() = email.isNotBlank() && !Patterns.EMAIL_ADDRESS.matcher(email).matches()
     val passwordError: Boolean
-        get() = password.length < 6
+        get() = password.isNotBlank() && password.length < 6
     val confirmPasswordError: Boolean
-        get() = confirmPassword != password
+        get() = confirmPassword.isNotBlank() && confirmPassword != password
 
     val canRegister: Boolean
-        get() = !emailError && !passwordError && !confirmPasswordError
+        get() = name.isNotBlank() && !emailError && !passwordError && !confirmPasswordError
 }
