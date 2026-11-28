@@ -6,9 +6,7 @@ import androidx.activity.compose.setContent
 import androidx.activity.enableEdgeToEdge
 import androidx.activity.viewModels
 import androidx.compose.runtime.getValue
-import androidx.compose.ui.Modifier
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
-import androidx.lifecycle.viewmodel.compose.viewModel
 import org.sopt.play.ui.theme.PlaySoptTheme
 
 class PostActivity : ComponentActivity() {
@@ -21,7 +19,11 @@ class PostActivity : ComponentActivity() {
                 val state by postViewModel.state.collectAsStateWithLifecycle()
                 PostScreen(
                     state = state,
-                    onSearchTextChange = postViewModel::onSearchTextChange
+                    titleState = postViewModel.titleState,
+                    contentState = postViewModel.contentState,
+                    onSearchTextChange = postViewModel::onSearchTextChange,
+                    onAddClick = postViewModel::showBottomSheet,
+                    onDismissBottomSheet = postViewModel::hideBottomSheet,
                 )
             }
         }

@@ -1,5 +1,6 @@
 package org.sopt.play.presentation.post
 
+import androidx.compose.foundation.text.input.TextFieldState
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import kotlinx.coroutines.flow.MutableStateFlow
@@ -31,4 +32,19 @@ class PostViewModel : ViewModel() {
             it.copy(searchText = text)
         }
     }
+
+    fun showBottomSheet() {
+        _state.update {
+            it.copy(isBottomSheetVisible = true)
+        }
+    }
+
+    fun hideBottomSheet() {
+        _state.update {
+            it.copy(isBottomSheetVisible = false)
+        }
+    }
+
+    val titleState = TextFieldState()
+    val contentState = TextFieldState()
 }
