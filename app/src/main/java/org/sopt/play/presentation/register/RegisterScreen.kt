@@ -1,10 +1,5 @@
-package org.sopt.play
+package org.sopt.play.presentation.register
 
-import android.os.Bundle
-import android.util.Patterns
-import androidx.activity.ComponentActivity
-import androidx.activity.compose.setContent
-import androidx.activity.enableEdgeToEdge
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Spacer
@@ -16,55 +11,29 @@ import androidx.compose.material3.Button
 import androidx.compose.material3.ButtonDefaults
 import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.OutlinedTextFieldDefaults
-import androidx.compose.material3.Scaffold
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
-import androidx.compose.runtime.getValue
-import androidx.compose.runtime.mutableStateOf
-import androidx.compose.runtime.remember
-import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import org.sopt.play.ui.theme.SoptColor
 import androidx.compose.ui.text.input.PasswordVisualTransformation
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import org.sopt.play.ui.theme.PlaySoptTheme
+import org.sopt.play.ui.theme.SoptColor
 import org.sopt.play.ui.theme.SoptTypography
 
-class RegisterActivity : ComponentActivity() {
-    override fun onCreate(savedInstanceState: Bundle?) {
-        super.onCreate(savedInstanceState)
-        enableEdgeToEdge()
-        setContent {
-            PlaySoptTheme() {
-                Scaffold(modifier = Modifier.fillMaxSize()) { innerPadding ->
-                    RegisterScreen(modifier = Modifier.padding(innerPadding),
-                        onRegisterClick={ email, pw ->
-                            intent.putExtra("email", email)
-                            intent.putExtra("pw",pw)
-                            setResult(RESULT_OK, intent)
-                            finish()
-                        })
-                }
-            }
-        }
-    }
-}
 
 @Composable
 fun RegisterScreen(
-        modifier: Modifier= Modifier,
-        onRegisterClick: (String, String) -> Unit
-        )
+    state: RegisterUiState,
+    onNameChange: (String) -> Unit,
+    onEmailChange: (String) -> Unit,
+    onPasswordChange: (String) -> Unit,
+    onConfirmPwChange: (String) -> Unit,
+    modifier: Modifier= Modifier,
+    onRegisterClick: (String, String) -> Unit
+)
 {
-    var name by remember { mutableStateOf(value = "") }
-    var email by remember { mutableStateOf(value = "") }
-    var password by remember { mutableStateOf(value = "") }
-    var confirmPw by remember { mutableStateOf(value = "") }
-    val emailError=!Patterns.EMAIL_ADDRESS.matcher(email).matches()
-    val passwordError=password.length<6
-    val confirmPasswordError = confirmPw!=password
 
     Column(
         modifier = modifier
@@ -93,10 +62,11 @@ fun RegisterScreen(
 
         OutlinedTextField(
             modifier = Modifier.fillMaxWidth(),
-            value = name,
-            onValueChange = { name = it },
+            value = state.name,
+            onValueChange = onNameChange,
             textStyle = SoptTypography.m18,
-            placeholder = { Text("홍길동",
+            placeholder = { Text(
+                text = "홍길동",
                 style = SoptTypography.m18,
                 color= SoptColor.Gray2) },
             colors = OutlinedTextFieldDefaults.colors(
@@ -117,20 +87,20 @@ fun RegisterScreen(
 
         OutlinedTextField(
             modifier = Modifier.fillMaxWidth(),
-            value = email,
-            onValueChange = { email = it },
+            value = state.email,
+            onValueChange = onEmailChange,
             textStyle = SoptTypography.m18,
             placeholder = { Text(text = "abc@email.com",
                 style = SoptTypography.m18,
                 color= SoptColor.Gray2) },
             colors = OutlinedTextFieldDefaults.colors(
                 focusedBorderColor =
-                    if (email.isNotEmpty() && emailError) SoptColor.Red
+                    if (state.emailError) SoptColor.Red
                     else SoptColor.Gray5,
                 unfocusedBorderColor = SoptColor.Gray2
             )
         )
-        if (email.isNotEmpty() && emailError) {
+        if (state.emailError) {
             Text(text = "올바른 이메일을 입력해주세요.",
                 style = SoptTypography.m18,
                 color = SoptColor.Red)
@@ -148,21 +118,22 @@ fun RegisterScreen(
 
         OutlinedTextField(
             modifier = Modifier.fillMaxWidth(),
-            value = password,
-            onValueChange = { password = it },
+            value = state.password,
+            onValueChange = onPasswordChange,
             textStyle = SoptTypography.m18,
-            placeholder = { Text(text = "6자 이상의 비밀번호",
+            placeholder = { Text(
+                text = "6자 이상의 비밀번호",
                 style = SoptTypography.m18,
                 color= SoptColor.Gray2) },
             colors = OutlinedTextFieldDefaults.colors(
                 focusedBorderColor =
-                    if (password.isNotEmpty() && passwordError) SoptColor.Red
+                    if (state.passwordError) SoptColor.Red
                     else SoptColor.Gray5,
                 unfocusedBorderColor = SoptColor.Gray2
             ),
             visualTransformation = PasswordVisualTransformation(),
         )
-        if (password.isNotEmpty() && passwordError) {
+        if (state.passwordError) {
             Text(text = "비밀번호는 6자 이상 입력해주세요.",
                 style = SoptTypography.m18,
                 color= SoptColor.Red)
@@ -179,22 +150,22 @@ fun RegisterScreen(
 
         OutlinedTextField(
             modifier = Modifier.fillMaxWidth(),
-            value = confirmPw,
-            onValueChange = { confirmPw = it },
+            value = state.confirmPassword,
+            onValueChange = onConfirmPwChange,
             textStyle = SoptTypography.m18,
             placeholder = { Text("6자 이상의 비밀번호",
                 style = SoptTypography.m18,
                 color= SoptColor.Gray2) },
             colors = OutlinedTextFieldDefaults.colors(
                 focusedBorderColor =
-                    if (confirmPw.isNotEmpty() && confirmPasswordError) SoptColor.Red
+                    if (state.confirmPasswordError) SoptColor.Red
                     else SoptColor.Gray5,
                 unfocusedBorderColor = SoptColor.Gray2,
             ),
             visualTransformation = PasswordVisualTransformation()
         )
 
-        if (password.isNotEmpty() && confirmPasswordError) {
+        if (state.confirmPasswordError) {
             Text(text = "비밀번호와 동일하게 입력해주세요.",
                 style = SoptTypography.m18,
                 color= SoptColor.Red)
@@ -206,9 +177,9 @@ fun RegisterScreen(
         // 회원가입 버튼
         Button(
             onClick = {
-                onRegisterClick(email, password)
+                onRegisterClick(state.email, state.password)
             },
-            enabled = !emailError && !passwordError && !confirmPasswordError,
+            enabled = state.canRegister,
             colors = ButtonDefaults.buttonColors(
                 containerColor = SoptColor.Black,
                 contentColor = SoptColor.Gray1,
@@ -225,17 +196,19 @@ fun RegisterScreen(
         }
 
 
-        }
     }
-
-
-
+}
 
 @Preview(showBackground = true)
 @Composable
-fun RegisterScreenPreview() {
+private fun RegisterScreenPreview() {
     PlaySoptTheme() {
         RegisterScreen(
+            state = RegisterUiState(),
+            onNameChange = {},
+            onEmailChange = {},
+            onPasswordChange = {},
+            onConfirmPwChange = {},
             onRegisterClick = {email, password ->}
         )
     }

@@ -1,4 +1,6 @@
-package org.sopt.play
+package org.sopt.play.presentation.home
+
+import org.sopt.play.R
 
 data class Product(
     val image: Int,
